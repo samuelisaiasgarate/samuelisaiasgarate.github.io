@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OTEC-02 — Inicio</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css?v=20261207t">
+<link rel="stylesheet" href="pages.css?v=20261207t">
+<style>
+    /* Anonimización: el logo del cliente se cubre con este marcador. */
+    .brand--anon { gap: 0.6rem; }
+    .brand__mark { width: 1.05rem; height: 1.05rem; color: var(--orange); flex: 0 0 auto; }
+    .brand__name {
+      font-family: var(--font-display);
+      font-size: 0.95rem; letter-spacing: 0.02em; color: #fff; white-space: nowrap;
+    }
+  </style>
+  <link rel="stylesheet" href="promo.css?v=20261207t">
+</head>
+<body id="top">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand brand--anon" href="#top" aria-label="OTEC-02 — inicio"><svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l6 7-6 7"/><path d="M10 5l6 7-6 7"/><path d="M17 5l6 7-6 7"/></svg><span class="brand__name">OTEC-02</span></a>
+
+      <nav class="site-nav" aria-label="Principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+              <div class="nav-drop">
+        <a href="nosotros.html" aria-current="false">Nosotros<span class="nav-drop__caret" aria-hidden="true"></span></a>
+        <div class="nav-drop__menu">
+          <a href="galeria.html">Galería</a>
+          <a href="faq.html">Preguntas frecuentes</a>
+        </div>
+      </div>
+        <a href="cursos.html">Cursos</a>
+        <a href="contacto.html">Contáctanos</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <a class="btn btn--header" href="aula.html">Aula Virtual</a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav class="container" aria-label="Menú móvil">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="cursos.html">Cursos</a>
+        <a href="contacto.html">Contáctanos</a>
+        <a href="aula.html">Aula Virtual</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- A-bis: carrusel de tarjetas 4:5 full-image; variante A aprobada en G1 -->
+    <section class="stage" aria-labelledby="h1-a">
+      <div class="container">
+        <div class="stage__grid">
+          <div class="carousel" data-carousel data-autoplay="5000" role="region" aria-roledescription="carrusel" aria-label="Anuncio y cursos destacados">
+            <div class="carousel__viewport">
+              <div class="carousel__track" data-track>
+                <article class="slide slide--announcement" role="group" aria-roledescription="diapositiva">
+                  <div class="slide__content slide__content--announcement">
+                    <p class="slide__cat slide__cat--ink">Anuncio</p>
+                    <p class="announcement__text">Institución acreditada como Organismo Técnico de Capacitación.</p>
+                    <p class="announcement__meta">NCh 2728:2015 · ISO 9001</p>
+                    <div class="announcement__actions">
+                      <button class="btn btn--primary announcement__cta" type="button" data-announcement-next>
+                        <span>Revisa nuestros cursos</span>
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M5 12l14 0"></path><path d="M13 18l6 -6"></path><path d="M13 6l6 6"></path>
+                        </svg>
+                      </button>
+                      <a class="announcement__link" href="nosotros.html">Ver certificaciones</a>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="slide slide--course" role="group" aria-roledescription="diapositiva">
+                  <div class="slide__media slide__media--1" aria-hidden="true"><img src="img/ev-01.png" alt="" loading="lazy"></div>
+                  <div class="slide__veil" aria-hidden="true"></div>
+                  <div class="slide__content">
+                    <p class="slide__cat">Marítimo y Acuícola</p>
+                    <div class="slide__body">
+                      <h2 class="slide__title">Piloto ROV</h2>
+                      <p class="slide__text">Revisa objetivos, contenidos y modalidad del curso.</p>
+                      <div class="slide__foot">
+                        <a class="btn btn--primary slide__cta" href="ficha.html?curso=piloto-rov">Ver curso</a>
+                        <p class="slide__folio">01 / 04</p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="slide slide--course" role="group" aria-roledescription="diapositiva">
+                  <div class="slide__media slide__media--2" aria-hidden="true"><img src="img/ev-02.png" alt="" loading="lazy"></div>
+                  <div class="slide__veil" aria-hidden="true"></div>
+                  <div class="slide__content">
+                    <p class="slide__cat">Marítimo y Acuícola</p>
+                    <div class="slide__body">
+                      <h2 class="slide__title">Seguridad y Familiarización a Bordo</h2>
+                      <p class="slide__text">Revisa objetivos, contenidos y modalidad del curso.</p>
+                      <div class="slide__foot">
+                        <a class="btn btn--primary slide__cta" href="ficha.html?curso=seguridad-abordo">Ver curso</a>
+                        <p class="slide__folio">02 / 04</p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="slide slide--course" role="group" aria-roledescription="diapositiva">
+                  <div class="slide__media slide__media--3" aria-hidden="true"><img src="img/ev-03.png" alt="" loading="lazy"></div>
+                  <div class="slide__veil" aria-hidden="true"></div>
+                  <div class="slide__content">
+                    <p class="slide__cat">Oficios y Servicios</p>
+                    <div class="slide__body">
+                      <h2 class="slide__title">Manipulación de Alimentos</h2>
+                      <p class="slide__text">Revisa objetivos, contenidos y modalidad del curso.</p>
+                      <div class="slide__foot">
+                        <a class="btn btn--primary slide__cta" href="ficha.html?curso=manipulacion-alimentos">Ver curso</a>
+                        <p class="slide__folio">03 / 04</p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="slide slide--course" role="group" aria-roledescription="diapositiva">
+                  <div class="slide__media slide__media--4" aria-hidden="true"><img src="img/ev-04.png" alt="" loading="lazy"></div>
+                  <div class="slide__veil" aria-hidden="true"></div>
+                  <div class="slide__content">
+                    <p class="slide__cat">Administrativo</p>
+                    <div class="slide__body">
+                      <h2 class="slide__title">Cajero Bancario</h2>
+                      <p class="slide__text">Revisa objetivos, contenidos y modalidad del curso.</p>
+                      <div class="slide__foot">
+                        <a class="btn btn--primary slide__cta" href="ficha.html?curso=cajero-bancario">Ver curso</a>
+                        <p class="slide__folio">04 / 04</p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="carousel__bar">
+              <button class="carousel__arrow carousel__arrow--prev" type="button" data-prev aria-label="Curso anterior">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12l14 0"></path><path d="M5 12l6 6"></path><path d="M5 12l6 -6"></path>
+                </svg>
+              </button>
+              <div class="carousel__dots" data-dots role="group" aria-label="Posiciones del carrusel"></div>
+              <button class="carousel__arrow carousel__arrow--next" type="button" data-next aria-label="Curso siguiente">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12l14 0"></path><path d="M13 18l6 -6"></path><path d="M13 6l6 6"></path>
+                </svg>
+              </button>
+              <button class="carousel__autoplay" type="button" data-autoplay-toggle aria-label="Pausar carrusel automático">
+                <svg data-icon-pause viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                  <path d="M8 5v14"></path><path d="M16 5v14"></path>
+                </svg>
+                <svg data-icon-play viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                  <path d="M7 4v16l13 -8z"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="stage__top">
+            <div class="stage__intro">
+              <p class="kicker">OTEC-02 · Cursos certificados</p>
+              <h1 class="stage__h1" id="h1-a">Impulsando el talento, transformando el futuro.</h1>
+            </div>
+            <div class="stage__side">
+              <p>Formación certificada en educación y salud, marítimo y acuícola, y administración.</p>
+              <a class="text-link" href="cursos.html">Ver todos los cursos</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transición al catálogo; contexto, no parte del H1 -->
+    <section class="clients-band" id="clientes" aria-labelledby="clientes-title">
+    <div class="container clients-band__inner">
+      <div class="clients-band__head">
+        <div>
+          <p class="kicker kicker--ink">Confianza</p>
+          <h2 id="clientes-title">Nuestros clientes</h2>
+        </div>
+      </div>
+      <div class="clients-carousel" data-clients>
+        <button class="clients-arrow clients-arrow--prev" type="button" data-clients-prev aria-label="Clientes anteriores">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+        </button>
+        <div class="clients-viewport" data-clients-viewport>
+          <ul class="clients-track" data-clients-track>
+          <li class="clients-slide"><img src="img/clientes/cli-01.png" alt="" width="240" height="140" loading="lazy"></li>
+          <li class="clients-slide"><img src="img/clientes/cli-02.png" alt="" width="240" height="140" loading="lazy"></li>
+          <li class="clients-slide"><img src="img/clientes/cli-03.png" alt="" width="240" height="140" loading="lazy"></li>
+          <li class="clients-slide"><img src="img/clientes/cli-04.png" alt="" width="240" height="140" loading="lazy"></li>
+          <li class="clients-slide"><img src="img/clientes/cli-05.png" alt="" width="240" height="140" loading="lazy"></li>
+          <li class="clients-slide"><img src="img/clientes/cli-06.png" alt="" width="240" height="140" loading="lazy"></li>
+          <li class="clients-slide"><img src="img/clientes/cli-07.png" alt="" width="240" height="140" loading="lazy"></li>
+          <li class="clients-slide"><img src="img/clientes/cli-08.png" alt="" width="240" height="140" loading="lazy"></li>
+          <li class="clients-slide"><img src="img/clientes/cli-09.png" alt="" width="240" height="140" loading="lazy"></li>
+          <li class="clients-slide"><img src="img/clientes/cli-10.png" alt="" width="240" height="140" loading="lazy"></li>
+          <li class="clients-slide"><img src="img/clientes/cli-11.png" alt="" width="240" height="140" loading="lazy"></li>
+          <li class="clients-slide"><img src="img/clientes/cli-12.png" alt="" width="240" height="140" loading="lazy"></li>
+          <li class="clients-slide"><img src="img/clientes/cli-13.png" alt="" width="240" height="140" loading="lazy"></li>
+          <li class="clients-slide"><img src="img/clientes/cli-14.png" alt="" width="240" height="140" loading="lazy"></li>
+          <li class="clients-slide"><img src="img/clientes/cli-15.png" alt="" width="240" height="140" loading="lazy"></li>
+          </ul>
+        </div>
+        <button class="clients-arrow clients-arrow--next" type="button" data-clients-next aria-label="Clientes siguientes">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+    <section class="home-featured" aria-labelledby="destacados-title">
+      <div class="container">
+        <div class="home-head">
+          <div>
+            <p class="kicker kicker--ink">Destacados</p>
+            <h2 class="home-title" id="destacados-title">Cursos para empezar</h2>
+            <p class="home-note">13 cursos · 3 áreas · presencial, online o mixta.</p>
+          </div>
+          <a class="text-link text-link--ink" href="cursos.html">Ver todos →</a>
+        </div>
+        <div class="home-grid">
+          <article class="course-card">
+            <div class="course-card__media course-card__media--maritimo">
+              <img src="img/ev-03.png" alt="" loading="lazy">
+              <span class="course-card__tag">Vista previa</span>
+            </div>
+            <div class="course-card__body">
+              <p class="course-card__area">Marítimo y Acuícola</p>
+              <h3><a href="ficha.html?curso=piloto-rov">Piloto de Robot Submarino (ROV)</a></h3>
+              <p class="summary">Operación de ROV para inspección de centros de cultivo e infraestructura marítima.</p>
+              <ul class="course-meta"><li>30 horas</li><li>Online + práctica</li></ul>
+              <a class="course-card__cta" href="ficha.html?curso=piloto-rov">Ver curso →</a>
+            </div>
+          </article>
+          <article class="course-card">
+            <div class="course-card__media course-card__media--educacion">
+              <img src="img/ev-05.png" alt="" loading="lazy">
+              <span class="course-card__tag">Vista previa</span>
+            </div>
+            <div class="course-card__body">
+              <p class="course-card__area">Oficios y Servicios</p>
+              <h3><a href="ficha.html?curso=manipulacion-alimentos">Manipulación de Alimentos</a></h3>
+              <p class="summary">Higiene e inocuidad: contaminación, conservación, HACCP y normativa sanitaria.</p>
+              <ul class="course-meta"><li>40 horas</li><li>Online + práctica</li></ul>
+              <a class="course-card__cta" href="ficha.html?curso=manipulacion-alimentos">Ver curso →</a>
+            </div>
+          </article>
+          <article class="course-card">
+            <div class="course-card__media course-card__media--administrativo">
+              <img src="img/ev-08.png" alt="" loading="lazy">
+              <span class="course-card__tag">Vista previa</span>
+            </div>
+            <div class="course-card__body">
+              <p class="course-card__area">Administrativo</p>
+              <h3><a href="ficha.html?curso=cajero-bancario">Cajero Bancario</a></h3>
+              <p class="summary">Atención de caja, operaciones y arqueo, con foco en la fe pública del cargo.</p>
+              <ul class="course-meta"><li>40 horas</li><li>Online + práctica</li></ul>
+              <a class="course-card__cta" href="ficha.html?curso=cajero-bancario">Ver curso →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-flow" aria-labelledby="como-title">
+      <div class="container">
+        <p class="kicker kicker--ink">Cómo funciona</p>
+        <h2 class="home-title" id="como-title">De la consulta al aula</h2>
+        <ol class="flow">
+          <li><span class="flow__n">01</span><b>Elige</b><p>Revisa el catálogo y filtra por área.</p></li>
+          <li><span class="flow__n">02</span><b>Revisa la ficha</b><p>Horas, modalidad, requisitos y programa.</p></li>
+          <li><span class="flow__n">03</span><b>Conversa</b><p>Escríbenos con el curso ya cargado.</p></li>
+          <li><span class="flow__n">04</span><b>Matrícula y aula</b><p>Confirma tu cupo y entra al aula.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="home-why" aria-labelledby="porque-title">
+      <div class="container">
+        <p class="kicker kicker--ink">Por qué</p>
+        <h2 class="home-title" id="porque-title">Una escuela que se queda cerca</h2>
+        <div class="values">
+          <article class="value-card"><h3>Cercanía</h3><p>Grupos pequeños y acompañamiento directo de quien dicta el curso.</p></article>
+          <article class="value-card"><h3>Oficio</h3><p>Contenido práctico, pensado para el trabajo real y no para el examen.</p></article>
+          <article class="value-card"><h3>Rigor</h3><p>Registro, evaluación y respaldo de cada proceso de formación.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-cta">
+      <div class="container home-cta__inner">
+        <div>
+          <p class="kicker">Siguiente paso</p>
+          <h2>¿No sabes qué curso elegir?</h2>
+          <p>Cuéntanos qué necesitas y te orientamos.</p>
+        </div>
+        <a class="btn btn--primary" href="contacto.html">Conversemos</a>
+      </div>
+    </section>
+  </main>
+
+
+<footer class="site-foot">
+  <div class="container site-foot__grid">
+    <div class="site-foot__brand">
+      <svg class="site-foot__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l6 7-6 7"/><path d="M10 5l6 7-6 7"/><path d="M17 5l6 7-6 7"/></svg>
+      <span class="site-foot__word">OTEC-02</span>
+      <span class="site-foot__sub">Cursos certificados · Chile</span>
+    </div>
+    <div class="site-foot__certs">
+      <span class="site-foot__badge"><img src="img/iso-9001.png" alt="ISO 9001" loading="lazy"></span>
+      <span class="site-foot__badge"><img src="img/nch-2728.png" alt="NCh 2728" loading="lazy"></span>
+      <span class="site-foot__badge"><img src="img/certificado.png" alt="Certificación de cursos" loading="lazy"></span>
+    </div>
+  </div>
+  <div class="container site-foot__legal">© 2026 OTEC-02 · Sitio de demostración con datos ficticios</div>
+</footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var reduce = reduceQuery.matches;
+      var compactQuery = window.matchMedia('(max-width: 1099.98px)');
+      var compact = compactQuery.matches;
+
+      var menuToggle = document.querySelector('[data-menu-toggle]');
+      var mobileMenu = document.getElementById('mobile-menu');
+
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', function () {
+          var open = menuToggle.getAttribute('aria-expanded') === 'true';
+          menuToggle.setAttribute('aria-expanded', String(!open));
+          mobileMenu.hidden = open;
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && !mobileMenu.hidden) {
+            mobileMenu.hidden = true;
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.focus();
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-carousel]').forEach(function (carousel) {
+        var viewport = carousel.querySelector('.carousel__viewport');
+        var track = carousel.querySelector('[data-track]');
+        var slides = Array.prototype.slice.call(track.children);
+        var dotsWrap = carousel.querySelector('[data-dots]');
+        var prev = carousel.querySelector('[data-prev]');
+        var next = carousel.querySelector('[data-next]');
+        var toggle = carousel.querySelector('[data-autoplay-toggle]');
+        var iconPause = carousel.querySelector('[data-icon-pause]');
+        var iconPlay = carousel.querySelector('[data-icon-play]');
+        var interval = parseInt(carousel.getAttribute('data-autoplay'), 10) || 5000;
+        var index = 0;
+        var perView = 1;
+        var pages = 1;
+        var dots = [];
+        var timer = null;
+        var userPaused = false;
+        var hovered = false;
+        var focused = false;
+        var hidden = document.hidden;
+        var lockedUntil = 0;
+        var dragging = false;
+        var dragMoved = false;
+        var dragStartX = 0;
+        var dragStartScroll = 0;
+        var suppressClick = false;
+        var forcePlay = false;
+
+        function gapSize() {
+          return parseFloat(getComputedStyle(track).columnGap) || 0;
+        }
+
+        function step() {
+          return slides[0].getBoundingClientRect().width + gapSize();
+        }
+
+        function measurePerView() {
+          var gap = gapSize();
+          var width = slides[0].getBoundingClientRect().width;
+          if (!width) return 1;
+          return Math.max(1, Math.floor((viewport.clientWidth + gap) / (width + gap)));
+        }
+
+        function atEnd() {
+          return index >= pages - 1;
+        }
+
+        function setState(state) {
+          carousel.dataset.autoplayState = state;
+        }
+
+        function updateToggle() {
+          if (reduce || compact) {
+            toggle.hidden = true;
+            return;
+          }
+
+          toggle.hidden = false;
+
+          var label = atEnd()
+            ? 'Reiniciar carrusel automático'
+            : (userPaused ? 'Reanudar carrusel automático' : 'Pausar carrusel automático');
+
+          toggle.setAttribute('aria-label', label);
+          toggle.setAttribute('title', label);
+
+          var paused = atEnd() || userPaused;
+          iconPause.toggleAttribute('hidden', paused);
+          iconPlay.toggleAttribute('hidden', !paused);
+          toggle.classList.toggle('is-paused', paused);
+        }
+
+        function update() {
+          dots.forEach(function (dot, i) {
+            if (i === index) {
+              dot.setAttribute('aria-current', 'true');
+            } else {
+              dot.removeAttribute('aria-current');
+            }
+          });
+
+          prev.disabled = index === 0;
+          next.disabled = atEnd();
+          carousel.dataset.page = String(index);
+          carousel.dataset.pages = String(pages);
+          updateToggle();
+        }
+
+        function stopTimer() {
+          if (timer !== null) {
+            window.clearInterval(timer);
+            timer = null;
+          }
+        }
+
+        function stateReason() {
+          if (reduce || compact) return 'off';
+          if (userPaused) return 'paused';
+          if (hidden || (hovered && !forcePlay) || focused || dragging) return 'paused';
+          if (atEnd()) return 'ended';
+          return 'running';
+        }
+
+        function restartTimer() {
+          stopTimer();
+          var reason = stateReason();
+          setState(reason);
+
+          if (reason !== 'running') return;
+
+          timer = window.setInterval(function () {
+            if (atEnd()) {
+              stopTimer();
+              setState('ended');
+              update();
+              return;
+            }
+            go(index + 1);
+          }, interval);
+        }
+
+        function go(page) {
+          index = Math.max(0, Math.min(pages - 1, page));
+          lockedUntil = Date.now() + 600;
+          track.scrollTo({
+            left: index * step(),
+            behavior: reduce ? 'auto' : 'smooth'
+          });
+          update();
+          restartTimer();
+        }
+
+        function buildDots() {
+          dotsWrap.innerHTML = '';
+          dots = [];
+
+          for (var i = 0; i < pages; i += 1) {
+            var dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'dot';
+            dot.setAttribute('aria-label', 'Ir a la posición ' + (i + 1) + ' de ' + pages);
+            dot.innerHTML = '<span aria-hidden="true"></span>';
+            dot.addEventListener('click', (function (page) {
+              return function () { go(page); };
+            })(i));
+            dotsWrap.appendChild(dot);
+            dots.push(dot);
+          }
+        }
+
+        function refresh() {
+          perView = measurePerView();
+          pages = Math.max(1, slides.length - perView + 1);
+
+          if (dots.length !== pages) buildDots();
+
+          index = Math.max(0, Math.min(pages - 1, index));
+          track.scrollTo({ left: index * step(), behavior: 'auto' });
+          update();
+          restartTimer();
+        }
+
+        function onPointerMove(event) {
+          if (!dragging) return;
+
+          var dx = event.clientX - dragStartX;
+          if (!dragMoved && Math.abs(dx) < 6) return;
+
+          if (!dragMoved) {
+            dragMoved = true;
+            track.classList.add('is-dragging');
+          }
+
+          if (event.cancelable) event.preventDefault();
+          track.scrollLeft = dragStartScroll - dx;
+        }
+
+        function endDrag() {
+          if (!dragging) return;
+
+          dragging = false;
+          track.classList.remove('is-dragging');
+          document.removeEventListener('pointermove', onPointerMove);
+          document.removeEventListener('pointerup', endDrag);
+          document.removeEventListener('pointercancel', endDrag);
+
+          if (dragMoved) {
+            suppressClick = true;
+            window.setTimeout(function () { suppressClick = false; }, 0);
+            go(Math.round(track.scrollLeft / step()));
+          } else {
+            restartTimer();
+          }
+
+          dragMoved = false;
+        }
+
+        function onPointerDown(event) {
+          if (event.pointerType === 'mouse' && event.button !== 0) return;
+
+          forcePlay = false;
+          dragging = true;
+          dragMoved = false;
+          dragStartX = event.clientX;
+          dragStartScroll = track.scrollLeft;
+          restartTimer();
+
+          document.addEventListener('pointermove', onPointerMove, { passive: false });
+          document.addEventListener('pointerup', endDrag);
+          document.addEventListener('pointercancel', endDrag);
+        }
+
+        track.addEventListener('pointerdown', onPointerDown);
+        track.addEventListener('dragstart', function (event) { event.preventDefault(); });
+
+        track.addEventListener('click', function (event) {
+          if (!suppressClick) return;
+          event.preventDefault();
+          event.stopPropagation();
+          suppressClick = false;
+        }, true);
+
+        carousel.querySelectorAll('[data-announcement-next]').forEach(function (button) {
+          button.addEventListener('click', function () { go(1); });
+        });
+
+        prev.addEventListener('click', function () { go(index - 1); });
+        next.addEventListener('click', function () { go(index + 1); });
+
+        toggle.addEventListener('click', function () {
+          focused = false;
+
+          if (atEnd()) {
+            userPaused = false;
+            forcePlay = true;
+            go(0);
+            return;
+          }
+
+          userPaused = !userPaused;
+          forcePlay = !userPaused;
+          restartTimer();
+          updateToggle();
+        });
+
+        track.addEventListener('scroll', function () {
+          if (dragging || Date.now() < lockedUntil) return;
+
+          var width = step();
+          if (!width) return;
+
+          var current = Math.max(0, Math.min(pages - 1, Math.round(track.scrollLeft / width)));
+          if (current !== index) {
+            index = current;
+            update();
+            restartTimer();
+          }
+        }, { passive: true });
+
+        carousel.addEventListener('mouseenter', function () {
+          hovered = true;
+          forcePlay = false;
+          restartTimer();
+        });
+
+        carousel.addEventListener('mouseleave', function () {
+          hovered = false;
+          forcePlay = false;
+          restartTimer();
+        });
+
+        carousel.addEventListener('focusin', function (event) {
+          if (event.target === toggle) return;
+          focused = true;
+          forcePlay = false;
+          restartTimer();
+        });
+
+        carousel.addEventListener('focusout', function (event) {
+          if (carousel.contains(event.relatedTarget)) return;
+          focused = false;
+          restartTimer();
+        });
+
+        document.addEventListener('visibilitychange', function () {
+          hidden = document.hidden;
+          restartTimer();
+        });
+
+        if (reduceQuery.addEventListener) {
+          reduceQuery.addEventListener('change', function (event) {
+            reduce = event.matches;
+            restartTimer();
+            updateToggle();
+          });
+        }
+
+        if (compactQuery.addEventListener) {
+          compactQuery.addEventListener('change', function (event) {
+            compact = event.matches;
+            forcePlay = false;
+            restartTimer();
+            updateToggle();
+          });
+        }
+
+        var resizeTimer = null;
+        window.addEventListener('resize', function () {
+          window.clearTimeout(resizeTimer);
+          resizeTimer = window.setTimeout(refresh, 150);
+        });
+
+        perView = measurePerView();
+        pages = Math.max(1, slides.length - perView + 1);
+        buildDots();
+        update();
+        restartTimer();
+      });
+    })();
+  </script>
+
+  <!-- Anuncio emergente de bienvenida (maqueta) -->
+  <div class="promo" data-promo hidden>
+    <div class="promo__backdrop" data-promo-close></div>
+    <div class="promo__card" role="dialog" aria-modal="true" aria-labelledby="promo-title">
+      <button class="promo__x" type="button" data-promo-close aria-label="Cerrar el anuncio">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12"></path><path d="M18 6L6 18"></path>
+        </svg>
+      </button>
+      <div class="promo__media" aria-hidden="true"></div>
+      <p class="promo__eyebrow">Matrícula 2026</p>
+      <h2 class="promo__title" id="promo-title">20 % de descuento en cursos presenciales</h2>
+      <p class="promo__text">Hasta el 31 de enero, con cupos limitados por sede. Es un anuncio de ejemplo: la página es una maqueta funcional.</p>
+      <a class="promo__cta" href="cursos.html">Ver los cursos</a>
+      <p class="promo__fine">Ejemplo de la maqueta · ningún dato es real</p>
+    </div>
+  </div>
+  <script src="clients.js?v=20261206m"></script>
+  <script src="promo.js?v=20261207t"></script>
+</body>
+</html>

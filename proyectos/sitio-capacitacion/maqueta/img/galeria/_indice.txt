@@ -1,0 +1,15 @@
+g-01.jpg <- fotootec.jpg
+g-02.jpg <- fotootec4.jpg
+g-03.jpg <- fotootec5.jpg
+g-04.jpg <- fotootec6.jpg
+g-05.jpg <- fotootec7.jpg
+g-06.jpg <- foto5-2.jpg
+g-07.jpg <- fotos9-2.jpg
+g-08.jpg <- Fotosconalumnasos-2.jpg
+g-09.jpg <- aulacodpa-2.jpg
+g-10.jpg <- foto4-2-scaled-1.jpg
+g-11.jpg <- fotos3-scaled-1.jpg
+g-12.jpg <- fotos6-2-scaled-1.jpg
+g-13.jpg <- fotosdip2-2-scaled-1.jpg
+g-14.jpg <- Fotosdiplomas1-2-scaled-1.jpg
+g-15.jpg <- foto_0000001320170208170514.jpg

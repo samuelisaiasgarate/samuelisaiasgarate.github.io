@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Del contenido al documento</title>
+<style>
+  :root {
+    --ink: #0f2037;
+    --orange: #ff9817;
+    --line: rgba(15, 32, 55, 0.12);
+    --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    background: #e9ecf1; color: var(--ink); overflow: hidden;
+  }
+
+  .split { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 54%); height: 100%; }
+
+  /* ---------- documento ---------- */
+  .pane--doc {
+    position: relative; overflow: hidden;
+    display: grid; align-items: start; justify-items: center;
+    background: radial-gradient(120% 120% at 30% 0%, #f8f9fb 0%, #e6e9ee 55%, #dde1e7 100%);
+  }
+  .doc {
+    container-type: inline-size;
+    position: relative;
+    height: 205%; aspect-ratio: 1 / 1.414; width: auto;
+    background: #fff; border-radius: 4px;
+    box-shadow: 0 46px 84px -44px rgba(15, 32, 55, 0.72), 0 3px 10px rgba(15, 32, 55, 0.09);
+    padding: 3cqw 7cqw 5cqw; margin-top: -16px;
+    display: flex; flex-direction: column;
+  }
+  .doc > * { flex: 0 0 auto; }
+  .doc__brand { display: flex; align-items: center; gap: 2.4cqw; }
+  .doc__brand svg { width: 7cqw; height: 7cqw; color: var(--ink); }
+  .doc__brand span { font-weight: 800; font-size: 3.4cqw; letter-spacing: 0.02em; color: var(--ink); }
+  .doc__rule { height: 0.9cqw; background: var(--orange); margin: 3.6cqw 0 5cqw; }
+  .doc__kicker { font-size: 2.2cqw; letter-spacing: 0.22em; text-transform: uppercase; color: #8a97a5; margin: 0 0 2.4cqw; }
+  .doc__title {
+    font-size: 8.6cqw; line-height: 1.06; letter-spacing: -0.02em; font-weight: 800;
+    text-transform: uppercase; color: var(--ink); margin: 0 0 2.6cqw;
+    transition: color 300ms ease;
+  }
+  .doc__sub { font-size: 3.6cqw; line-height: 1.55; color: #5c6b7a; margin: 0 0 5cqw; }
+  .doc__bars { display: grid; gap: 1.8cqw; }
+  .doc__bars i { display: block; height: 1.1cqw; border-radius: 1cqw; background: rgba(15, 32, 55, 0.09); }
+  .doc__bars i:nth-child(1) { width: 96%; }
+  .doc__bars i:nth-child(2) { width: 88%; }
+  .doc__bars i:nth-child(3) { width: 92%; }
+  .doc__bars i:nth-child(4) { width: 74%; }
+  .doc__bars i:nth-child(5) { width: 94%; }
+  .doc__bars i:nth-child(6) { width: 86%; }
+  .doc__bars i:nth-child(7) { width: 90%; }
+  .doc__bars i:nth-child(8) { width: 62%; }
+  .doc__bars i:nth-child(9) { width: 95%; }
+  .doc__bars i:nth-child(10) { width: 78%; }
+
+  /* ---------- código ---------- */
+  .pane--code {
+    position: relative; background: #0b1622; color: #cfd9e4;
+    font-family: var(--mono); font-size: 11.5px; line-height: 1.9;
+    padding: 14px 18px 12px; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .code__bar { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; flex: 0 0 auto; }
+  .code__bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); }
+  .code__file { margin-left: 8px; font-size: 10px; letter-spacing: 0.06em; color: #7c8fa4; }
+  .code__body { white-space: pre; flex: 1 1 auto; overflow: hidden; }
+  .ln { transition: opacity 620ms ease; }
+  .k { color: #7fb3ff; }
+  .s { color: #a8e0a0; }
+  .n { color: #ffc46b; }
+  .c { color: #55677c; }
+
+  .editable {
+    color: #ffd9a3; outline: none; border-radius: 2px;
+    padding-bottom: 1px; border-bottom: 1px dashed rgba(255, 196, 107, 0.45);
+  }
+  .editable:focus { background: rgba(255, 152, 23, 0.14); border-bottom-color: var(--orange); }
+
+  .caret {
+    display: none; width: 0.62em; height: 1.02em; margin-left: 1px;
+    background: var(--orange); vertical-align: -0.18em;
+    animation: blink 1.06s infinite;
+  }
+  @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+  /* foco: el resto del código se apaga y la hoja se ilumina */
+  .is-spot .ln { opacity: 0.22; }
+  .is-spot .ln--edit { opacity: 1; }
+  .is-spot .ln--edit .k,
+  .is-spot .ln--edit .s { color: #8fa3b8; }
+  .is-spot .ln--edit .editable { color: #ffd9a3; background: rgba(255, 152, 23, 0.1); }
+  .is-spot .caret { display: inline-block; }
+  .is-spot .code__bar,
+  .is-spot .code__hint { opacity: 0.25; }
+  .code__bar, .code__hint { transition: opacity 260ms ease; }
+  .code__hint {
+    flex: 0 0 auto; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #5d7085; font-family: system-ui, sans-serif; padding-bottom: 2px;
+  }
+
+  .is-spot + .pane--doc .doc__title,
+  .is-spot ~ .pane--doc .doc__title { color: var(--ink); }
+
+  /* en pantallas angostas el codigo va arriba y el documento abajo */
+  @media (max-width: 640px) {
+    .split { grid-template-columns: 1fr; grid-template-rows: minmax(0, 42%) minmax(0, 58%); }
+    /* en telefono la pagina se ve completa, no ampliada */
+    .doc { height: auto; width: min(100% - 24px, 420px); margin: 12px auto 0; }
+    .pane--code { border-right: 0; border-bottom: 1px solid var(--line); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ln, .code__bar, .code__hint, .doc__title { transition: none; }
+    .caret { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="split" data-split>
+    <!-- BEFORE: contenido -->
+    <div class="pane pane--code">
+      <div class="code__bar"><i></i><i></i><i></i><span class="code__file">OTEC02-DOC-PRES-004.v2026.json</span></div>
+      <div class="code__body"><div class="ln"><span class="c">// contenido separado del diseño · rev. 03</span></div><div class="ln">{</div><div class="ln">  <span class="k">"documento"</span>: <span class="s">"OTEC02/PRES-INST/REV-03"</span>,</div><div class="ln">  <span class="k">"plantilla"</span>: <span class="s">"tec-institucional-carta"</span>,</div><div class="ln">  <span class="k">"folio"</span>: <span class="s">"PRES-2026-0114-R3"</span>,</div><div class="ln ln--edit">  <span class="k">"titulo"</span>: <span class="s">"</span><span class="editable" data-input="titulo" contenteditable="true" spellcheck="false" maxlength="52">Formación técnica certificada</span><span class="caret" aria-hidden="true"></span><span class="s">"</span>,</div><div class="ln ln--edit">  <span class="k">"bajada"</span>: <span class="s">"</span><span class="editable" data-input="sub" contenteditable="true" spellcheck="false">Somos un organismo técnico de capacitación con programas en oficios, gestión y salud.</span><span class="s">"</span>,</div><div class="ln">  <span class="k">"meta"</span>: {</div><div class="ln">    <span class="k">"norma"</span>: <span class="s">"NCh-2728:2015"</span>,</div><div class="ln">    <span class="k">"formato"</span>: <span class="s">"Carta"</span>,</div><div class="ln">    <span class="k">"paginas"</span>: <span class="n">6</span></div><div class="ln">  }</div><div class="ln">}</div></div>
+      <p class="code__hint">Haz clic y escribe</p>
+    </div>
+
+    <!-- AFTER: documento -->
+    <div class="pane pane--doc">
+      <article class="doc" aria-label="Documento de presentación">
+        <div class="doc__brand">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M6 6l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M16 6l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>OTEC-02</span>
+        </div>
+        <div class="doc__rule"></div>
+        <p class="doc__kicker">Presentación institucional</p>
+        <h1 class="doc__title" data-doc-title>Formación técnica certificada</h1>
+        <p class="doc__sub" data-doc-sub>Somos un organismo técnico de capacitación con programas en oficios, gestión y salud.</p>
+        <div class="doc__bars" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </article>
+    </div>
+  </div>
+
+<script>
+(function () {
+  var split = document.querySelector('[data-split]');
+  var paneCode = split.querySelector('.pane--code');
+  var docTitle = document.querySelector('[data-doc-title]');
+  var docSub = document.querySelector('[data-doc-sub]');
+  var editTitulo = document.querySelector('[data-input="titulo"]');
+  var editSub = document.querySelector('[data-input="sub"]');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LIMITE = 52;
+  var TITULO = 'Formación técnica certificada';
+
+  function spotlight(on) { paneCode.classList.toggle('is-spot', on); }
+
+  // ---------- escritura inicial ----------
+  function escribirTitulo(fin) {
+    if (reduce) { editTitulo.textContent = TITULO; docTitle.textContent = TITULO; fin(); return; }
+    var i = 0;
+    editTitulo.textContent = '';
+    docTitle.textContent = 'Sin título';
+    (function paso() {
+      i++;
+      var trozo = TITULO.slice(0, i);
+      editTitulo.textContent = trozo;
+      docTitle.textContent = trozo;
+      if (i < TITULO.length) { setTimeout(paso, 32 + Math.random() * 34); } else { fin(); }
+    })();
+  }
+
+  // ---------- secuencia ----------
+  if (reduce) {
+    spotlight(false);
+  } else {
+    setTimeout(function () {
+      escribirTitulo(function () {
+        setTimeout(function () { spotlight(true); }, 700);
+      });
+    }, 260);
+  }
+
+  // ---------- edición ----------
+  function limpiar(txt, max) {
+    var t = txt.replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ');
+    return max ? t.slice(0, max) : t;
+  }
+  editTitulo.addEventListener('input', function () {
+    var t = limpiar(editTitulo.textContent, LIMITE);
+    if (t !== editTitulo.textContent) {
+      editTitulo.textContent = t;
+      var r = document.createRange();
+      r.selectNodeContents(editTitulo);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      s.collapseToEnd();
+    }
+    docTitle.textContent = t || 'Sin título';
+  });
+  editSub.addEventListener('input', function () {
+    var t = limpiar(editSub.textContent);
+    if (t !== editSub.textContent) { editSub.textContent = t; }
+    docSub.textContent = t;
+  });
+  [editTitulo, editSub].forEach(function (el) {
+    el.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); }
+    });
+    el.addEventListener('paste', function (ev) {
+      ev.preventDefault();
+      var txt = (ev.clipboardData || window.clipboardData).getData('text');
+      document.execCommand('insertText', false, limpiar(txt, el === editTitulo ? LIMITE : 200));
+    });
+  });
+
+  // el clic devuelve el código a su color normal
+  function salirDelFoco() { spotlight(false); }
+  paneCode.addEventListener('pointerdown', salirDelFoco);
+  editTitulo.addEventListener('focus', salirDelFoco);
+  editSub.addEventListener('focus', salirDelFoco);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+/* ==========================================================================
+   OTEC-02 · TOKENS
+   Núcleo de marca v1.1 · 2026-11-11
+   Base: NORMAS_GRAFICAS.md v1.0 + capa dinámica v1.1
+   Este archivo no define componentes: solo variables reutilizables.
+   ========================================================================== */
+
+:root {
+  /* --- Color oficial --------------------------------------------------- */
+  --ink: #0F2037;
+  --ink-80: #122A40;
+  --orange: #FF9817;
+  --red: #D93B18;
+  --bg: #EBEBED;
+  --card: #FBFBFB;
+  --white: #FFFFFF;
+  --guide: #A5A5A5;
+
+  --ink-rgb: 15, 32, 55;
+  --orange-rgb: 255, 152, 23;
+  --white-rgb: 255, 255, 255;
+
+  /* --- Opacidades oficiales ------------------------------------------- */
+  --o-04: .04;
+  --o-08: .08;
+  --o-12: .12;
+  --o-16: .16;
+  --o-24: .24;
+  --o-40: .40;
+  --o-60: .60;
+  --o-80: .80;
+
+  /* --- Degradados de la capa dinámica --------------------------------- */
+  --grad-ink: linear-gradient(155deg, var(--ink-80) 0%, var(--ink) 58%, var(--ink) 100%);
+  --grad-ink-soft: linear-gradient(160deg, rgba(18, 42, 64, .96) 0%, rgba(15, 32, 55, .98) 60%, var(--ink) 100%);
+  --grad-fade-left: linear-gradient(90deg, rgba(15, 32, 55, .97) 0%, rgba(15, 32, 55, .78) 44%, rgba(15, 32, 55, 0) 82%);
+  --grad-fade-bottom: linear-gradient(0deg, rgba(15, 32, 55, .98) 0%, rgba(15, 32, 55, .55) 30%, rgba(15, 32, 55, 0) 62%);
+  --grad-glow-orange: radial-gradient(58% 46% at 74% 34%, rgba(255, 152, 23, .30) 0%, rgba(255, 152, 23, .10) 42%, rgba(255, 152, 23, 0) 72%);
+  --grad-orange: linear-gradient(135deg, var(--orange) 0%, var(--orange) 55%, rgba(255, 152, 23, .88) 100%);
+  --grad-glass: linear-gradient(135deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, .04) 100%);
+  --grad-footer: linear-gradient(180deg, rgba(15, 32, 55, .45) 0%, rgba(15, 32, 55, .92) 38%, var(--ink) 100%);
+
+  /* --- Tipografía ------------------------------------------------------ */
+  --font-display: "OTEC Display", "Swis721 Blk BT", "Arial Black", sans-serif;
+  --font-text: Arial, "Helvetica Neue", Helvetica, sans-serif;
+
+  --fs-display-2xl: 128px;
+  --fs-display-xl: 112px;
+  --fs-display-l: 96px;
+  --fs-display-m: 80px;
+  --fs-h1: 38px;
+  --fs-h2: 33px;
+  --fs-h3: 29px;
+  --fs-body: 25px;
+  --fs-small: 23px;
+  --fs-caption: 18px;
+
+  --lh-display: .92;
+  --lh-tight: 1.05;
+  --lh-body: 1.38;
+
+  /* --- Espaciado (escala oficial) ------------------------------------- */
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 29px;
+  --sp-4: 55px;
+  --sp-5: 83px;
+  --sp-6: 110px;
+  --sp-7: 170px;
+
+  --slide-margin: 72px;
+
+  /* --- Radios ---------------------------------------------------------- */
+  --r-sm: 14px;
+  --r-md: 24px;
+  --r-lg: 36px;
+  --r-xl: 48px;
+  --r-pill: 999px;
+
+  /* --- Sombras y brillos ---------------------------------------------- */
+  --shadow-card: 0 24px 60px rgba(15, 32, 55, .28);
+  --glow-orange: 0 0 90px rgba(255, 152, 23, .35);
+  --shadow-pill: 0 12px 40px rgba(255, 152, 23, .28);
+
+  /* --- Bordes y blur --------------------------------------------------- */
+  --border-light: rgba(255, 255, 255, .16);
+  --border-light-soft: rgba(255, 255, 255, .10);
+  --border-ink: rgba(15, 32, 55, .12);
+  --blur-sm: 10px;
+  --blur-md: 20px;
+  --blur-lg: 46px;
+}

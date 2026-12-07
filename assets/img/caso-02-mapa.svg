@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1070" role="img" aria-labelledby="fl-t fl-d">
+<title id="fl-t">El recorrido del alumno, paso a paso</title>
+<desc id="fl-d">Diagrama de flujo: llega al sitio, decide si ya es alumno (si lo es, va directo al aula), recorre el catálogo de trece cursos con filtros, abre la ficha, contacta, se matricula y entra al aula Moodle. Nosotros es un acceso lateral.</desc>
+<style>
+.route{stroke:#2b4c8c;stroke-width:2.2;fill:none}
+.link{stroke:#c9ccd1;stroke-width:1.6;fill:none}
+.shape{fill:#f7f7f7;stroke:#dfe1e5;stroke-width:1.2}
+.decision{fill:#fff;stroke:#2b4c8c;stroke-width:1.6}
+.start{fill:#2b4c8c;stroke:#2b4c8c}
+.t{font-family:Rubik,"Segoe UI",Arial,sans-serif;font-size:14.5px;font-weight:600;fill:#0d0d0d}
+.s{font-family:"Open Sans","Segoe UI",Arial,sans-serif;font-size:11px;fill:#5b6270}
+.tw{font-family:Rubik,"Segoe UI",Arial,sans-serif;font-size:14.5px;font-weight:600;fill:#fff}
+.sw{font-family:"Open Sans","Segoe UI",Arial,sans-serif;font-size:11px;fill:rgba(255,255,255,.82)}
+.el{font-family:"Open Sans","Segoe UI",Arial,sans-serif;font-size:11px;fill:#2b4c8c;font-weight:600}
+.title{font-family:Rubik,"Segoe UI",Arial,sans-serif;font-size:25px;font-weight:700;fill:#0d0d0d}
+.subtitle{font-family:"Open Sans","Segoe UI",Arial,sans-serif;font-size:13px;fill:#5b6270}
+.foot{font-family:"Open Sans","Segoe UI",Arial,sans-serif;font-size:12px;fill:#5b6270}
+</style>
+<rect width="1200" height="1070" fill="#ffffff"/>
+<text class="title" x="70" y="54">El recorrido del alumno, paso a paso</text>
+<text class="subtitle" x="70" y="82">Un desvío para quien ya es alumno · sitio en WordPress, aula en Moodle</text>
+<defs>
+<marker id="a-route" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2b4c8c"/></marker>
+<marker id="a-link" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c9ccd1"/></marker>
+</defs>
+<g class="edges">
+<path class="route" d="M 600.0 209.0 L 600.0 250.0" marker-end="url(#a-route)"/>
+<path class="route" d="M 600.0 350.0 L 600.0 411.0" marker-end="url(#a-route)"/>
+<path class="link" d="M 705.0 300.0 L 1100.0 300.0 L 1100.0 1000.0 L 715.0 1000.0" marker-end="url(#a-link)"/>
+<path class="link" d="M 485.0 180.0 L 220.0 180.0 L 220.0 411.0" marker-end="url(#a-link)"/>
+<path class="route" d="M 600.0 469.0 L 600.0 551.0" marker-end="url(#a-route)"/>
+<path class="route" d="M 600.0 609.0 L 600.0 691.0" marker-end="url(#a-route)"/>
+<path class="route" d="M 600.0 749.0 L 600.0 831.0" marker-end="url(#a-route)"/>
+<path class="route" d="M 600.0 889.0 L 600.0 971.0" marker-end="url(#a-route)"/>
+</g>
+<g class="labels">
+<text class="el" x="612" y="386">No</text>
+<text class="el" x="730" y="288">Sí</text>
+<text class="el" x="612" y="654">cotiza</text>
+<text class="el" x="612" y="794">se inscribe</text>
+<text class="el" x="612" y="934">entra al aula</text>
+</g>
+<g class="nodes">
+<g transform="translate(600,180)">
+<rect class="start" x="-115" y="-29" width="230" height="58" rx="12"/>
+<text class="tw" x="0" y="-1" text-anchor="middle">Llega</text>
+<text class="sw" x="0" y="16" text-anchor="middle">difusión o buscador</text>
+</g>
+<g transform="translate(600,300)">
+<polygon class="decision" points="0,-50 105,0 0,50 -105,0"/>
+<text class="t" x="0" y="-6" text-anchor="middle">¿Ya es</text>
+<text class="t" x="0" y="12" text-anchor="middle">alumno/a?</text>
+</g>
+<g transform="translate(600,440)">
+<rect class="shape" x="-140" y="-29" width="280" height="58" rx="12"/>
+<text class="t" x="0" y="-1" text-anchor="middle">Catálogo de cursos</text>
+<text class="s" x="0" y="16" text-anchor="middle">13 cursos · filtros por área</text>
+</g>
+<g transform="translate(600,580)">
+<rect class="shape" x="-115" y="-29" width="230" height="58" rx="12"/>
+<text class="t" x="0" y="-1" text-anchor="middle">Ficha de curso</text>
+<text class="s" x="0" y="16" text-anchor="middle">programa, requisitos, precio</text>
+</g>
+<g transform="translate(600,720)">
+<rect class="shape" x="-115" y="-29" width="230" height="58" rx="12"/>
+<text class="t" x="0" y="-1" text-anchor="middle">Contacto</text>
+<text class="s" x="0" y="16" text-anchor="middle">consulta o inscripción</text>
+</g>
+<g transform="translate(600,860)">
+<rect class="shape" x="-125" y="-29" width="250" height="58" rx="12"/>
+<text class="t" x="0" y="-1" text-anchor="middle">Matrícula</text>
+<text class="s" x="0" y="16" text-anchor="middle">documentos y pago</text>
+</g>
+<g transform="translate(600,1000)">
+<rect class="start" x="-115" y="-29" width="230" height="58" rx="12"/>
+<text class="tw" x="0" y="-1" text-anchor="middle">Aula virtual</text>
+<text class="sw" x="0" y="16" text-anchor="middle">Moodle, en subdominio</text>
+</g>
+<g transform="translate(220,440)">
+<rect class="shape" x="-75" y="-29" width="150" height="58" rx="12"/>
+<text class="t" x="0" y="-1" text-anchor="middle">Nosotros</text>
+<text class="s" x="0" y="16" text-anchor="middle">la institución</text>
+</g>
+</g>
+</svg>

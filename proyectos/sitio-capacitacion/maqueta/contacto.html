@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto — OTEC-02</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css?v=20261207t">
+<link rel="stylesheet" href="pages.css?v=20261207t">
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand brand--anon" href="index.html" aria-label="OTEC-02 — inicio"><svg class="brand__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l6 7-6 7"/><path d="M10 5l6 7-6 7"/><path d="M17 5l6 7-6 7"/></svg><span class="brand__name">OTEC-02</span></a>
+    <nav class="site-nav" aria-label="Principal">
+      <a href="index.html">Inicio</a>
+            <div class="nav-drop">
+        <a href="nosotros.html" aria-current="false">Nosotros<span class="nav-drop__caret" aria-hidden="true"></span></a>
+        <div class="nav-drop__menu">
+          <a href="galeria.html">Galería</a>
+          <a href="faq.html">Preguntas frecuentes</a>
+        </div>
+      </div>
+      <a href="cursos.html">Cursos</a>
+      <a href="contacto.html" aria-current="page">Contáctanos</a>
+    </nav>
+    <div class="site-header__actions">
+      <a class="btn btn--header" href="aula.html">Aula Virtual</a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav class="container" aria-label="Menú móvil">
+      <a href="index.html">Inicio</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="cursos.html">Cursos</a>
+      <a href="contacto.html">Contáctanos</a>
+      <a href="aula.html">Aula Virtual</a>
+    </nav>
+  </div>
+</header>
+<main id="contenido">
+  <section class="page-head">
+    <div class="container">
+      <p class="kicker kicker--ink">Contacto</p>
+      <h1 class="page-title">Hablemos de tu curso</h1>
+      <p class="page-lead">Cuéntanos qué necesitas y te respondemos con la modalidad y las fechas disponibles.</p>
+    </div>
+  </section>
+  <section class="contact">
+    <div class="container contact__grid">
+      <form class="form" id="contact-form">
+        <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" required autocomplete="name"></div>
+        <div class="field"><label for="email">Correo</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="telefono">Teléfono (opcional)</label><input id="telefono" name="telefono" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="curso">Curso</label><select id="curso" name="curso"><option value="">— Elige un curso —</option></select></div>
+        <div class="field"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" rows="4" required></textarea></div>
+        <button class="btn btn--primary" type="submit">Enviar consulta</button>
+        <p class="form-note">Formulario de demostración: no envía datos a ningún servidor.</p>
+        <p class="form-ok" id="form-ok" role="status" hidden>Gracias. La consulta quedó registrada en esta demostración.</p>
+      </form>
+      <aside class="contact__aside">
+        <h2>Contacto directo</h2>
+        <p>correo@ejemplo.cl</p>
+        <p>+56 9 0000 0000</p>
+        <p>Lunes a viernes, 9:00 a 18:00.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="container site-foot__grid">
+    <div class="site-foot__brand">
+      <svg class="site-foot__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l6 7-6 7"/><path d="M10 5l6 7-6 7"/><path d="M17 5l6 7-6 7"/></svg>
+      <span class="site-foot__word">OTEC-02</span>
+      <span class="site-foot__sub">Cursos certificados · Chile</span>
+    </div>
+    <div class="site-foot__certs">
+      <span class="site-foot__badge"><img src="img/iso-9001.png" alt="ISO 9001" loading="lazy"></span>
+      <span class="site-foot__badge"><img src="img/nch-2728.png" alt="NCh 2728" loading="lazy"></span>
+      <span class="site-foot__badge"><img src="img/certificado.png" alt="Certificación de cursos" loading="lazy"></span>
+    </div>
+  </div>
+  <div class="container site-foot__legal">© 2026 OTEC-02 · Sitio de demostración con datos ficticios</div>
+</footer>
+<script src="data.js?v=20261206m"></script>
+<script src="pages.js?v=20261207t"></script>
+</body>
+</html>
