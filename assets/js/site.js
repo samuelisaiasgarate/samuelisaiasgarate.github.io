@@ -80,6 +80,30 @@
     pintar(0);
   });
 
+  /* ---------- Aviso de desplazamiento del mapa (caso 03) ----------
+     El diagrama es ancho y en pantallas chicas no cabe: se desplaza. Sin JS
+     el aviso no aparece, pero el desplazamiento sigue funcionando. */
+  var mapas = Array.prototype.slice.call(document.querySelectorAll(".mapa-figura"));
+  function marcarMapas() {
+    mapas.forEach(function (fig) {
+      var caja = fig.querySelector(".mapa-scroll");
+      if (!caja) { return; }
+      fig.classList.toggle("mapa-figura--desliza", caja.scrollWidth > caja.clientWidth + 1);
+    });
+  }
+  if (mapas.length) {
+    marcarMapas();
+    window.addEventListener("load", marcarMapas);
+    window.addEventListener("resize", marcarMapas);
+    mapas.forEach(function (fig) {
+      var img = fig.querySelector("img");
+      if (img) {
+        if (img.complete) { marcarMapas(); } else { img.addEventListener("load", marcarMapas); }
+      }
+    });
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(marcarMapas); }
+  }
+
   /* ---------- Menú de teléfono ---------- */
   Array.prototype.slice.call(document.querySelectorAll("[data-nav]")).forEach(function (nav) {
     var boton = nav.querySelector(".tabs__toggle");

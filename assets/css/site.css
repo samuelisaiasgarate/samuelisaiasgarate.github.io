@@ -481,6 +481,7 @@ p:last-child { margin-bottom: 0; }
 }
 .mini-bar i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: rgba(13, 13, 13, 0.18); }
 .mini-url {
+  min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   margin-left: 0.6rem; font-family: var(--display); font-size: 0.7rem;
   color: var(--muted); background: #fff;
   border: 1px solid rgba(13, 13, 13, 0.1); border-radius: 999px;
@@ -549,7 +550,20 @@ p:last-child { margin-bottom: 0; }
 .mapa-figura { margin: 1.4rem 0 0; border: 1px solid rgba(13, 13, 13, 0.12); border-radius: 16px; overflow: hidden; background: #fff; }
 .mapa-figura .mapa-scroll { overflow-x: auto; }
 .mapa-figura img { display: block; width: 100%; height: auto; min-width: 720px; }
+.mapa-hint { display: none; margin: 0; padding: 0.55rem 1rem; font-size: 0.78rem; color: var(--muted); border-top: 1px solid rgba(13, 13, 13, 0.08); background: #fafafa; }
+.mapa-figura--desliza .mapa-hint { display: block; }
 .mapa-cap { margin: 0; padding: 0.7rem 1rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid rgba(13, 13, 13, 0.08); background: #fafafa; }
+
+/* En pantallas angostas el diagrama no cabe entero: se desplaza en horizontal,
+   y el aviso lo dice para que el corte se lea como intención y no como error. */
+@media (max-width: 60rem) {
+  /* entre teléfono y escritorio el diagrama se ajusta al ancho */
+  .mapa-figura img { min-width: 0; }
+}
+@media (max-width: 45rem) {
+  /* en el teléfono se vuelve ilegible si se ajusta: se desplaza, con aviso */
+  .mapa-figura img { min-width: 640px; }
+}
 
 @media (max-width: 56rem) {
   .mini-grid { grid-template-columns: 1fr 1fr; }
@@ -1104,7 +1118,7 @@ p:last-child { margin-bottom: 0; }
 
 /* la demo del caso 03 se apila en telefono: necesita mas alto */
 @media (max-width: 40rem) {
-  .demo-frame iframe { height: 560px; }
+  .demo-frame iframe { height: 620px; }
 }
 
 /* ---------- Ajustes de accesibilidad medidos con Lighthouse ---------- */
