@@ -8,6 +8,14 @@
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  /* ---------- Textos visibles según el idioma de la página ----------
+     El sitio tiene dos árboles estáticos (español en / y inglés en /en/);
+     el JS es uno solo, así que los rótulos que escribe se eligen por lang. */
+  var EN = (document.documentElement.lang || "es").toLowerCase().indexOf("en") === 0;
+  var T = EN
+    ? { copiado: "Copied", documento: "Document", de: "of", abrir: "Open menu", cerrar: "Close menu", ampliado: "Enlarged document" }
+    : { copiado: "Copiado", documento: "Documento", de: "de", abrir: "Abrir menú", cerrar: "Cerrar menú", ampliado: "Documento ampliado" };
+
   /* ---------- Aparición de paneles ---------- */
   var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
   if ("IntersectionObserver" in window && !reduce.matches && reveals.length) {
@@ -27,7 +35,7 @@
     boton.addEventListener("click", function () {
       navigator.clipboard.writeText(boton.getAttribute("data-mail") || "").then(function () {
         var texto = boton.textContent;
-        boton.textContent = "Copiado";
+        boton.textContent = T.copiado;
         setTimeout(function () { boton.textContent = texto; }, 1600);
       });
     });
@@ -63,7 +71,7 @@
       slides.length && Array.prototype.forEach.call(slides, function (_, i) {
         var b = document.createElement("button");
         b.type = "button";
-        b.setAttribute("aria-label", "Documento " + (i + 1) + " de " + slides.length);
+        b.setAttribute("aria-label", T.documento + " " + (i + 1) + " " + T.de + " " + slides.length);
         b.addEventListener("click", function () { pintar(i); });
         dots.appendChild(b);
       });
@@ -114,7 +122,7 @@
       nav.setAttribute("data-open", estado ? "" : null);
       if (!estado) { nav.removeAttribute("data-open"); }
       boton.setAttribute("aria-expanded", estado ? "true" : "false");
-      boton.setAttribute("aria-label", estado ? "Cerrar menú" : "Abrir menú");
+      boton.setAttribute("aria-label", estado ? T.cerrar : T.abrir);
     }
 
     boton.addEventListener("click", function () {
@@ -138,10 +146,10 @@
     visor.className = "doc-visor";
     visor.setAttribute("role", "dialog");
     visor.setAttribute("aria-modal", "true");
-    visor.setAttribute("aria-label", "Documento ampliado");
+    visor.setAttribute("aria-label", T.ampliado);
     visor.hidden = true;
     visor.innerHTML = '<div class="doc-visor__fondo" data-cerrar-doc></div>' +
-      '<div class="doc-visor__caja"><button class="doc-visor__x" type="button" aria-label="Cerrar" data-cerrar-doc>✕</button>' +
+      '<div class="doc-visor__caja"><button class="doc-visor__x" type="button" aria-label="' + (EN ? "Close" : "Cerrar") + '" data-cerrar-doc>✕</button>' +
       '<img class="doc-visor__img" alt=""><p class="doc-visor__pie"></p></div>';
     document.body.appendChild(visor);
 
@@ -168,7 +176,7 @@
           img.alt = imagen.alt || "";
           var li = imagen.closest("li");
           var indice = Array.prototype.indexOf.call(imagen.closest(".doc-slider__track").children, li) + 1;
-          pie.textContent = (imagen.alt || "Documento") + " · " + indice;
+          pie.textContent = (imagen.alt || T.documento) + " · " + indice;
           visor.hidden = false;
           document.body.style.overflow = "hidden";
           visor.querySelector(".doc-visor__x").focus();

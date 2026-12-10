@@ -2,6 +2,10 @@
 (function () {
   "use strict";
 
+  /* Rótulos según el idioma de la página (mismo JS para / y /en/). */
+  var EN = (document.documentElement.lang || "es").toLowerCase().indexOf("en") === 0;
+  var T = EN ? { de: "of", grupo: "Group" } : { de: "de", grupo: "Grupo" };
+
   var gal = document.querySelector("[data-gal]");
   if (!gal) { return; }
 
@@ -14,9 +18,9 @@
   function pintar(i) {
     actual = (i + slides.length) % slides.length;
     track.style.transform = "translateX(" + (-actual * 100) + "%)";
-    if (rotulo) { rotulo.textContent = slides[actual].getAttribute("data-grupo") + " · " + (actual + 1) + " de " + slides.length; }
+    if (rotulo) { rotulo.textContent = slides[actual].getAttribute("data-grupo") + " · " + (actual + 1) + " " + T.de + " " + slides.length; }
     var etiqueta = gal.querySelector(".gal__bar__label");
-    if (etiqueta) { etiqueta.textContent = slides[actual].getAttribute("data-grupo") + " · " + (actual + 1) + " de " + slides.length; }
+    if (etiqueta) { etiqueta.textContent = slides[actual].getAttribute("data-grupo") + " · " + (actual + 1) + " " + T.de + " " + slides.length; }
     Array.prototype.forEach.call(dots.children, function (b, k) {
       b.setAttribute("aria-current", k === actual ? "true" : "false");
     });
@@ -25,7 +29,7 @@
   slides.forEach(function (slide, i) {
     var b = document.createElement("button");
     b.type = "button";
-    b.setAttribute("aria-label", "Grupo " + (i + 1) + ": " + slide.getAttribute("data-grupo"));
+    b.setAttribute("aria-label", T.grupo + " " + (i + 1) + ": " + slide.getAttribute("data-grupo"));
     b.addEventListener("click", function () { pintar(i); });
     dots.appendChild(b);
   });
@@ -58,7 +62,7 @@
     if (!item) { return; }
     img.src = item.getAttribute("data-img");
     img.alt = item.getAttribute("data-cap") || "";
-    pie.textContent = (item.getAttribute("data-cap") || "") + " · " + (posicion + 1) + " de " + lista.length;
+    pie.textContent = (item.getAttribute("data-cap") || "") + " · " + (posicion + 1) + " " + T.de + " " + lista.length;
   }
 
   function cerrar() {
